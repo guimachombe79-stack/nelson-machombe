@@ -1,0 +1,107 @@
+<!-- Slide 2 - Galeria de Fotos -->
+<section id="slide2" style="padding:50px; background:#0d0d0d; color:#fff; text-align:center;">
+
+  <h2 style="margin-bottom:30px; font-family:'Poppins', sans-serif;">Galeria de Fotos</h2>
+
+  <div class="slider-container">
+    <div class="slides fade">
+      <img src="foto1.jpg" alt="Foto 1" class="slide-img">
+      <img src="foto2.jpg" alt="Foto 2" class="slide-img">
+      <img src="foto3.jpg" alt="Foto 3" class="slide-img">
+      <img src="foto4.jpg" alt="Foto 4" class="slide-img">
+    </div>
+
+    <!-- Navegação -->
+    <a class="prev">&#10094;</a>
+    <a class="next">&#10095;</a>
+  </div>
+
+  <!-- Miniaturas -->
+  <div class="thumbnails">
+    <img class="thumb" src="foto1.jpg" alt="Foto 1">
+    <img class="thumb" src="foto2.jpg" alt="Foto 2">
+    <img class="thumb" src="foto3.jpg" alt="Foto 3">
+    <img class="thumb" src="foto4.jpg" alt="Foto 4">
+  </div>
+</section>
+
+<style>
+.slider-container {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto 20px auto;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+.slides img {
+  width: 100%;
+  display: none;
+  border-radius: 10px;
+}
+
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(30,144,255,0.7);
+  color: #fff;
+  font-weight: bold;
+  font-size: 24px;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50%;
+  user-select: none;
+}
+.prev { left: 10px; }
+.next { right: 10px; }
+.prev:hover, .next:hover { background-color: #1e90ff; }
+
+.thumbnails {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+}
+.thumbnails img {
+  width: 80px;
+  height: 50px;
+  object-fit: cover;
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  transition: border 0.3s;
+}
+.thumbnails img:hover, .thumbnails img.active {
+  border: 2px solid #1e90ff;
+}
+</style>
+
+<script>
+let slideIndex = 0;
+const slides = document.querySelectorAll('.slides img');
+const thumbs = document.querySelectorAll('.thumb');
+
+function showSlide(n) {
+  if(n >= slides.length) slideIndex = 0;
+  else if(n < 0) slideIndex = slides.length - 1;
+  else slideIndex = n;
+
+  slides.forEach((s, i) => s.style.display = i === slideIndex ? 'block' : 'none');
+  thumbs.forEach((t, i) => t.classList.toggle('active', i === slideIndex));
+}
+
+// Navegação
+document.querySelector('.prev').addEventListener('click', () => showSlide(slideIndex - 1));
+document.querySelector('.next').addEventListener('click', () => showSlide(slideIndex + 1));
+
+// Miniaturas clicáveis
+thumbs.forEach((t, i) => t.addEventListener('click', () => showSlide(i)));
+
+// Auto slide
+setInterval(() => showSlide(slideIndex + 1), 5000);
+
+// Inicializa
+showSlide(slideIndex);
+</script>

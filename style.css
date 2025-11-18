@@ -1,0 +1,282 @@
+/* ESTILO GERA */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body{
+    background-color: #000;
+    height: 100vh;
+}
+
+ .interface{
+    max-width: 1280px;
+    margin: 0 auto;
+ }
+
+ /* ESTILO DO CABECLHO */
+header{
+    padding: 40px 4%;
+}
+
+header>.interface{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+header a{
+    color: #f2f0f0;
+    text-decoration: none;
+    display: inline-block;
+    transition: .2s;
+}
+
+header a:hover{
+    color: #fff;
+    transform: scale(1.05);
+}
+
+header nav ul{
+    list-style-type: none;
+}
+
+header nav ul li{
+    display: inline-block;
+    padding: 0 40px;
+}
+
+header .btn-Contato button{
+    padding: 10px 40px;
+    font-size: 18px;
+    font-weight: 600;
+    background-color: #00ff00;
+    color: rgb(0, 0, 0);
+    border: 0;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+h2.titulo{
+    font-size: 5e;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-family: Arial, Helvetica, sans-serif;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    margin-top: 520px;
+}
+
+h2.titulo-especialidades{
+    text-align: center;
+    color: white;
+    font-size: 28px;
+    margin-bottom: 60px;
+}
+
+h2.titulo{
+    color: #fff;
+    font-size: 38px;
+    text-align: center;
+}
+
+h2.titulo span{
+    color: #00ffdd;
+}
+
+button:hover{
+    box-shadow: 0px 0px 8px #00ff08;
+    transform: scale(1.05);
+}
+
+header .btn-Contato button:hover{
+    border-bottom: 0px 0px 0px #00ff08;
+}
+
+/* ESTILO DAS ESPECIALIDADES*/
+.especialidades-box *{
+    color: #00eeff !important;
+}
+
+.especialidades-box p{
+    color: #ffff !important;
+}
+
+.especialidades .especialidades-box h3{
+    font-size: 28px;
+    margin: 15px 0;
+}
+
+.especialidades-box{
+    margin-top: 980px;
+}
+
+section.especialidade{
+    padding: 40px 4%;
+}
+
+section.especialidade .flex{
+    gap: 60px;
+}
+
+.especialidade .especialidades-box{
+    color: #fff;
+    padding: 40px;
+    border-radius: 20px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 260px;
+}
+
+.especialidade .especialidades-box:hover{
+    transform: scale(1.05);
+    box-shadow: 0 0 20px #ffffff78;
+}
+/* ESTILO DO SOBRE */
+section.sobre{
+    padding: 40px 4%;
+}
+
+section.sobre .flex{
+    align-items: center;
+    gap: 60px;
+}
+
+.sobre .txt-sobre{
+    color: #fff;
+}
+
+.sobre .txt-sobre h2{
+    font-size: 40px;
+}
+
+.sobre .txt-sobre .btn-social button{
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+}
+.project-flip {
+    position: relative; /* necessário para posicionar o texto sobre o cartão */
+}
+
+.overlay-text {
+    position: absolute;
+    bottom: 10px;       /* distancia do rodapé do cartão */
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-size: 2em;
+    font-weight: bold;
+    background-color: rgba(0,0,0,0.5); /* fundo semi-transparente para contraste */
+    padding: 5px 15px;
+    border-radius: 5px;
+    pointer-events: none; /* garante que o texto não interfira no hover */
+}
+
+/* ESTILO DO FORMULARIO DE CONTATO */
+/* Apenas o formulário */
+.formulario {
+    display: flex;
+    justify-content: center;  /* centraliza horizontalmente */
+    margin-top: 200px;        /* empurra o formulário para baixo da página */
+}
+
+.formulario form {
+    display: flex;
+    flex-direction: column;   /* campos um abaixo do outro */
+    gap: 15px;                /* espaço entre os campos */
+    width: 100%;
+    max-width: 500px;         /* largura máxima do formulário */
+}
+
+.formulario form input,
+.formulario form textarea,
+.formulario form input[type="submit"] {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+}
+
+.formulario form textarea {
+    height: 120px;
+    resize: none;
+}
+
+.formulario form input[type="submit"] {
+    background-color: #1effff;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.formulario form input[type="submit"]:hover {
+    background-color: #00b3b3;
+}
+
+.formulario {
+    display: flex;
+    justify-content: center; /* centraliza horizontalmente */
+    margin-top: 990px;       /* ajusta a distância do topo da página */
+}
+
+.interface form {
+    width: 500px;       /* largura desejada */
+    max-width: 90%;     /* para não quebrar em telas pequenas */
+    margin: 0 auto;     /* centraliza horizontalmente */
+    display: flex;
+    flex-direction: column; /* mantém inputs um embaixo do outro */
+    gap: 15px;          /* espaço entre os campos */
+}
+
+form input, form textarea{
+    width: 100%;
+    background-color: #242424;
+    border: 0;
+    outline: 0;
+    padding: 20px 15px;
+    border-radius: 15px;
+    color: #fff;
+    font-size: 18px;
+}
+
+form textarea{
+    max-height: 100px;
+    align-items: center;
+}
+
+form .btn-enviar{
+    margin-top: 20px;
+    
+    
+}
+
+.interface .btn-enviar input[type="submit"] {
+    width: 120px;
+}
+
+/* Impede o giro de slides com a classe no-flip */
+.no-flip:hover .flip-card-inner {
+    transform: none !important;
+}
+
+.project-flip:hover .flip-card-inner {
+    transform: rotateX(180deg);
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+}
+
+
+
+

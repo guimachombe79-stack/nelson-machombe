@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Currículo - Nelson Machombe</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+    /* ===== GLOBAL ===== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        transition: all 0.3s ease-in-out;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: radial-gradient(circle at top left, #0f2027, #203a43, #2c5364);
+        color: #e0e0e0;
+        line-height: 1.6;
+    }
+
+    .cv-wrapper {
+        display: flex;
+        max-width: 960px;
+        margin: 50px auto;
+        background: rgba(0,0,0,0.8);
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    }
+
+    /* ===== LEFT PANEL ===== */
+    .sidebar {
+        width: 35%;
+        background: linear-gradient(145deg, #0f0c29, #302b63, #24243e);
+        color: #fff;
+        padding: 50px 30px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+        box-shadow: inset 0 0 20px rgba(0,255,255,0.3);
+    }
+
+    .profile-pic {
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        border: 4px solid #00ffe0;
+        object-fit: cover;
+        margin-bottom: 25px;
+        box-shadow: 0 10px 25px rgba(0,255,255,0.3);
+        background-color: #111;
+        transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .profile-pic:hover {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 0 30px #00ffe0, 0 0 60px #00ffe0;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 5px;
+        font-size: 26px;
+        text-align: center;
+        letter-spacing: 1px;
+        color: #00ffe0;
+        text-shadow: 0 0 8px #00ffe0;
+    }
+
+    .sidebar p.role {
+        font-weight: 400;
+        font-size: 14px;
+        color: #a0f0ff;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    .contact-info, .social-links {
+        width: 100%;
+        margin-top: 30px;
+    }
+
+    .contact-info li, .social-links li {
+        list-style: none;
+        margin-bottom: 14px;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        color: #c0c0c0;
+    }
+
+    .contact-info i, .social-links i {
+        margin-right: 10px;
+        color: #00ffe0;
+        font-size: 16px;
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .social-links li:hover i {
+        color: #ff00ff;
+        transform: scale(1.3);
+    }
+
+    .skills {
+        margin-top: 40px;
+        width: 100%;
+    }
+
+    .skills h3 {
+        text-transform: uppercase;
+        font-size: 14px;
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+        border-bottom: 1px solid rgba(0,255,255,0.5);
+        padding-bottom: 6px;
+        color: #00ffe0;
+        text-shadow: 0 0 5px #00ffe0;
+    }
+
+    .skill-item {
+        margin-bottom: 14px;
+    }
+
+    .skill-bar {
+        height: 12px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .skill-bar span {
+        display: block;
+        height: 100%;
+        width: 0;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #00ffe0, #ff00ff);
+        animation: fillSkill 2s forwards;
+    }
+
+    @keyframes fillSkill {
+        to { width: var(--skill-width); }
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main {
+        width: 65%;
+        padding: 50px 50px 50px 40px;
+        background: rgba(0,0,0,0.6);
+        backdrop-filter: blur(10px);
+    }
+
+    .main h1 {
+        font-size: 34px;
+        color: #00ffe0;
+        margin-bottom: 10px;
+        text-shadow: 0 0 10px #00ffe0;
+    }
+
+    .main p.subtitle {
+        color: #c0c0c0;
+        margin-bottom: 30px;
+        font-size: 15px;
+    }
+
+    section {
+        margin-bottom: 35px;
+    }
+
+    section h2 {
+        font-size: 20px;
+        color: #ff00ff;
+        border-left: 4px solid #00ffe0;
+        padding-left: 12px;
+        margin-bottom: 15px;
+        text-shadow: 0 0 5px #00ffe0;
+    }
+
+    .timeline {
+        border-left: 2px solid rgba(255,255,255,0.2);
+        padding-left: 18px;
+    }
+
+    .timeline-item {
+        margin-bottom: 22px;
+    }
+
+    .timeline-item h3 {
+        font-size: 17px;
+        margin-bottom: 4px;
+        color: #fff;
+        text-shadow: 0 0 3px #00ffe0;
+    }
+
+    .timeline-item span {
+        font-size: 13px;
+        color: #aaa;
+    }
+
+    .timeline-item p {
+        margin-top: 6px;
+        font-size: 14px;
+        color: #c0c0c0;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+        text-align: center;
+        padding: 15px;
+        font-size: 13px;
+        background: #0f0c29;
+        color: #00ffe0;
+        margin-top: 30px;
+        border-radius: 0 0 25px 25px;
+        text-shadow: 0 0 5px #00ffe0;
+    }
+
+    /* ===== RESPONSIVO ===== */
+    @media (max-width: 950px) {
+        .cv-wrapper {
+            flex-direction: column;
+        }
+        .sidebar {
+            width: 100%;
+            padding: 30px;
+        }
+        .main {
+            width: 100%;
+            padding: 30px 25px;
+        }
+        .profile-pic {
+            width: 140px;
+            height: 140px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="cv-wrapper">
+    <!-- LADO ESQUERDO -->
+    <div class="sidebar">
+        <img src="imagem 2008.jpg" alt="Foto de perfil" class="profile-pic">
+        <h2>Nelson Machombe</h2>
+        <p class="role">Estudante & Técnico em Eletricidade</p>
+
+        <ul class="contact-info">
+            <li><i class="fa-solid fa-envelope"></i> guimachombe79@gmail.com</li>
+            <li><i class="fa-solid fa-phone"></i> +258 82 706 4640</li>
+            <li><i class="fa-solid fa-location-dot"></i> Maputo, Moçambique</li>
+        </ul>
+
+        <ul class="social-links">
+            <li><i class="fa-brands fa-linkedin"></i> linkedin.com/in/nelsonmachombe</li>
+            <li><i class="fa-brands fa-github"></i> github.com/nelsonmachombe</li>
+        </ul>
+
+        <div class="skills">
+            <h3>Competências</h3>
+            <div class="skill-item">
+                <span>Eletricidade Industrial</span>
+                <div class="skill-bar"><span style="--skill-width:90%;"></span></div>
+            </div>
+            <div class="skill-item">
+                <span>Suporte Informático</span>
+                <div class="skill-bar"><span style="--skill-width:65%;"></span></div>
+            </div>
+            <div class="skill-item">
+                <span>HTML & CSS</span>
+                <div class="skill-bar"><span style="--skill-width:40%;"></span></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <div class="main">
+        <h1>Sobre mim</h1>
+        <p class="subtitle">
+            Sou estudante e técnico em eletricidade industrial, atualmente a frequentar o curso de Suporte Informático (CV-4). 
+            Tenho interesse em aprender novas tecnologias e aplicar meus conhecimentos de forma prática e eficiente, sem ainda definir uma especialização futura.
+        </p>
+
+        <section>
+            <h2><i class="fa-solid fa-graduation-cap"></i> Formação Acadêmica</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>10ª Classe</h3>
+                    <span>Escola Joaquim Chissano | 2023</span>
+                </div>
+                <div class="timeline-item">
+                    <h3>7ª Classe</h3>
+                    <span>Colégio SOS | 2020</span>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="fa-solid fa-toolbox"></i> Formação Profissional</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <h3>CV-3: Eletricidade Industrial</h3>
+                    <span>2024</span>
+                    <p>Aprendi instalação, manutenção e operação de sistemas elétricos industriais, incluindo segurança e eficiência energética.</p>
+                </div>
+                <div class="timeline-item">
+                    <h3>CV-4: Suporte Informático</h3>
+                    <span>2025 - Presente</span>
+                    <p>Desenvolvendo habilidades em suporte de hardware e software, manutenção de computadores e resolução de problemas técnicos.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2><i class="fa-solid fa-language"></i> Idiomas</h2>
+            <ul>
+                <li>🇲🇿 Português — Nativo</li>
+                <li>🇬🇧 Inglês — Intermediário</li>
+            </ul>
+        </section>
+    </div>
+</div>
+
+<div class="footer">
+    © 2025 Nelson Machombe — Todos os direitos reservados.
+</div>
+
+</body>
+</html>
